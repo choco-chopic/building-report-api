@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Отчёт по МКД 17444</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            color: #222;
+            background: #f7f7f7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        h2 {
+            margin-top: 32px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #ddd;
+            font-size: 22px;
+        }
+
+        h3 {
+            margin-top: 24px;
+            font-size: 18px;
+        }
+
+        .muted {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .badge-low {
+            background: #e8f5e9;
+            color: #1b5e20;
+        }
+
+        .badge-medium,
+        .badge-moderate_risk {
+            background: #fff8e1;
+            color: #8a5a00;
+        }
+
+        .badge-high,
+        .badge-high_risk {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .badge-critical,
+        .badge-very_high {
+            background: #ffebee;
+            color: #b71c1c;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 18px;
+            background: #fafafa;
+        }
+
+        .metric {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th, td {
+            text-align: left;
+            vertical-align: top;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #f0f0f0;
+            font-weight: bold;
+        }
+
+        ul {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .warning {
+            border-left: 4px solid #f9a825;
+            background: #fffde7;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+        }
+
+        .conclusion {
+            border-left: 4px solid #1976d2;
+            background: #e3f2fd;
+            padding: 16px;
+            margin-top: 16px;
+            line-height: 1.5;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 13px;
+            color: #777;
+            border-top: 1px solid #ddd;
+            padding-top: 16px;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                margin: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h1>Отчёт оценочного расчёта по МКД</h1>
+
+    <p class="muted">
+        Отчёт сформирован автоматически на основе открытых данных и расчётной модели сервиса.
+        Не является технической экспертизой или юридическим заключением.
+    </p>
+
+    <h2>1. Общие сведения о здании</h2>
+
+    <table>
+        <tr>
+            <th>Параметр</th>
+            <th>Значение</th>
+        </tr>
+        <tr>
+            <td>Внешний ID</td>
+            <td>17444</td>
+        </tr>
+        <tr>
+            <td>Адрес</td>
+            <td>10-я Красноармейская улица, дом 11, литера А</td>
+        </tr>
+        <tr>
+            <td>Район</td>
+            <td>Адмиралтейский</td>
+        </tr>
+        <tr>
+            <td>Серия</td>
+            <td>Индивидуальный</td>
+        </tr>
+        <tr>
+            <td>Год постройки</td>
+            <td>1873</td>
+        </tr>
+        <tr>
+            <td>Год реконструкции</td>
+            <td>Нет данных</td>
+        </tr>
+        <tr>
+            <td>Этажность</td>
+            <td>4</td>
+        </tr>
+        <tr>
+            <td>Жилая площадь</td>
+            <td>
+                
+                    1499.8 м²
+                
+            </td>
+        </tr>
+        <tr>
+            <td>Число жителей</td>
+            <td>66</td>
+        </tr>
+        <tr>
+            <td>Управляющая компания</td>
+            <td>ООО &#34;ЖИЛКОМСЕРВИС №1 АДМИРАЛТЕЙСКОГО РАЙОНА&#34;</td>
+        </tr>
+    </table>
+
+    <h2>2. Итоговая оценка</h2>
+
+    <div class="card">
+        <p>
+            <span class="badge badge-critical">
+                Критический уровень риска: требуется обязательная дополнительная проверка объекта.
+            </span>
+        </p>
+
+        <div class="conclusion">
+            По объекту 10-я Красноармейская улица, дом 11, литера А выявлен критический уровень оценочного риска. Расчётный физический износ составляет 99.26%, оценочный риск КРТ — 37.0 баллов. Перед покупкой, ипотечной оценкой или инвестиционным решением требуется углублённая проверка.
+        </div>
+    </div>
+
+    <h2>3. Физический износ</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Расчётный износ</h3>
+            <div class="metric">99.26%</div>
+            <p>
+                <span class="badge badge-critical">
+                    Критический расчётный износ
+                </span>
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Основные параметры расчёта</h3>
+            <table>
+                <tr>
+                    <td>Текущий год</td>
+                    <td>2026</td>
+                </tr>
+                <tr>
+                    <td>Срок службы серии</td>
+                    <td>125 лет</td>
+                </tr>
+                <tr>
+                    <td>Износ по возрасту</td>
+                    <td>122.4%</td>
+                </tr>
+                <tr>
+                    <td>Сырая оценка износа</td>
+                    <td>99.26%</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <h3>Детализация коэффициентов</h3>
+
+    <table>
+        <tr>
+            <th>Компонент</th>
+            <th>Значение</th>
+        </tr>
+        <tr>
+            <td>Поправка по серии</td>
+            <td>0.0</td>
+        </tr>
+        <tr>
+            <td>Поправка по этажности</td>
+            <td>2.0</td>
+        </tr>
+        <tr>
+            <td>Поправка по плотности проживания</td>
+            <td>1.0</td>
+        </tr>
+        <tr>
+            <td>Поправка по инженерным системам</td>
+            <td>0.0</td>
+        </tr>
+        <tr>
+            <td>Снижение за счёт ремонтов</td>
+            <td>-7.78</td>
+        </tr>
+        <tr>
+            <td>Снижение за счёт реконструкции</td>
+            <td>-0.0</td>
+        </tr>
+    </table>
+
+    <h2>4. Оценка риска КРТ</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Риск КРТ</h3>
+            <div class="metric">37.0</div>
+            <p>
+                <span class="badge badge-medium">
+                    Средний оценочный риск КРТ
+                </span>
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Вывод по КРТ</h3>
+            <p>По открытым данным объект имеет средний оценочный риск КРТ. Рекомендуется дополнительная проверка градостроительной документации и решений города.</p>
+        </div>
+    </div>
+
+    <h3>Факторы риска КРТ</h3>
+
+    <table>
+        <tr>
+            <th>Фактор</th>
+            <th>Балл</th>
+            <th>Описание</th>
+        </tr>
+
+        
+        <tr>
+            <td>build_year</td>
+            <td>10.0</td>
+            <td>Год постройки 1873: дом старый, но не относится к базовому периоду хрущёвской панельной застройки.</td>
+        </tr>
+        
+        <tr>
+            <td>series</td>
+            <td>0.0</td>
+            <td>Серия Индивидуальный: по справочнику не относится к панельной типовой застройке.</td>
+        </tr>
+        
+        <tr>
+            <td>storeys</td>
+            <td>15.0</td>
+            <td>Этажность 4: характерна для малоэтажной массовой застройки.</td>
+        </tr>
+        
+        <tr>
+            <td>wear</td>
+            <td>20.0</td>
+            <td>Расчётный износ 99.26%: критический уровень.</td>
+        </tr>
+        
+        <tr>
+            <td>repair</td>
+            <td>-8.0</td>
+            <td>Последний ремонт в 2018 году: снижает оценочный риск.</td>
+        </tr>
+        
+    </table>
+
+    <h2>5. Рекомендации</h2>
+
+    <ul>
+        
+        <li>Провести дополнительную техническую проверку здания: расчётный износ находится на критическом уровне.</li>
+        
+        <li>Дополнительно проверить район и квартал на наличие признаков комплексного развития территории.</li>
+        
+        <li>Проверить, проводилась ли реконструкция здания, так как этот фактор может снижать оценочный риск.</li>
+        
+    </ul>
+
+    <h2>6. Предупреждения о качестве данных</h2>
+
+    
+        <p>Критичных предупреждений по полноте данных не сформировано.</p>
+    
+
+    <div class="footer">
+        <p>
+            Расчёт выполнен автоматически. Результаты предназначены для предварительного скрининга объекта.
+            Для принятия юридически или финансово значимых решений требуется проверка официальных документов,
+            технической документации и градостроительных решений.
+        </p>
+    </div>
+</div>
+</body>
+</html>

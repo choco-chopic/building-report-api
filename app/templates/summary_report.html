@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Отчёт по МКД {{ report.building.external_id }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            color: #222;
+            background: #f7f7f7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        h2 {
+            margin-top: 32px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #ddd;
+            font-size: 22px;
+        }
+
+        h3 {
+            margin-top: 24px;
+            font-size: 18px;
+        }
+
+        .muted {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .badge-low {
+            background: #e8f5e9;
+            color: #1b5e20;
+        }
+
+        .badge-medium,
+        .badge-moderate_risk {
+            background: #fff8e1;
+            color: #8a5a00;
+        }
+
+        .badge-high,
+        .badge-high_risk {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .badge-critical,
+        .badge-very_high {
+            background: #ffebee;
+            color: #b71c1c;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 18px;
+            background: #fafafa;
+        }
+
+        .metric {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th, td {
+            text-align: left;
+            vertical-align: top;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #f0f0f0;
+            font-weight: bold;
+        }
+
+        ul {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .warning {
+            border-left: 4px solid #f9a825;
+            background: #fffde7;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+        }
+
+        .conclusion {
+            border-left: 4px solid #1976d2;
+            background: #e3f2fd;
+            padding: 16px;
+            margin-top: 16px;
+            line-height: 1.5;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 13px;
+            color: #777;
+            border-top: 1px solid #ddd;
+            padding-top: 16px;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                margin: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h1>Отчёт оценочного расчёта по МКД</h1>
+
+    <p class="muted">
+        Отчёт сформирован автоматически на основе открытых данных и расчётной модели сервиса.
+        Не является технической экспертизой или юридическим заключением.
+    </p>
+
+    <h2>1. Общие сведения о здании</h2>
+
+    <table>
+        <tr>
+            <th>Параметр</th>
+            <th>Значение</th>
+        </tr>
+        <tr>
+            <td>Внешний ID</td>
+            <td>{{ report.building.external_id }}</td>
+        </tr>
+        <tr>
+            <td>Адрес</td>
+            <td>{{ report.building.address or "Нет данных" }}</td>
+        </tr>
+        <tr>
+            <td>Район</td>
+            <td>{{ report.building.district or "Нет данных" }}</td>
+        </tr>
+        <tr>
+            <td>Серия</td>
+            <td>{{ report.building.series or "Нет данных" }}</td>
+        </tr>
+        <tr>
+            <td>Год постройки</td>
+            <td>{{ report.building.build_year or "Нет данных" }}</td>
+        </tr>
+        <tr>
+            <td>Год реконструкции</td>
+            <td>{{ report.building.reconstruction_year or "Нет данных" }}</td>
+        </tr>
+        <tr>
+            <td>Этажность</td>
+            <td>{{ report.building.storeys_count or "Нет данных" }}</td>
+        </tr>
+        <tr>
+            <td>Жилая площадь</td>
+            <td>
+                {% if report.building.living_area %}
+                    {{ report.building.living_area }} м²
+                {% else %}
+                    Нет данных
+                {% endif %}
+            </td>
+        </tr>
+        <tr>
+            <td>Число жителей</td>
+            <td>{{ report.building.residents_count or "Нет данных" }}</td>
+        </tr>
+        <tr>
+            <td>Управляющая компания</td>
+            <td>{{ report.building.management_company or "Нет данных" }}</td>
+        </tr>
+    </table>
+
+    <h2>2. Итоговая оценка</h2>
+
+    <div class="card">
+        <p>
+            <span class="badge badge-{{ report.final_status }}">
+                {{ report.final_status_description }}
+            </span>
+        </p>
+
+        <div class="conclusion">
+            {{ report.conclusion }}
+        </div>
+    </div>
+
+    <h2>3. Физический износ</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Расчётный износ</h3>
+            <div class="metric">{{ report.wear.wear_percent }}%</div>
+            <p>
+                <span class="badge badge-{{ report.wear.wear_level }}">
+                    {{ report.wear.wear_level_description }}
+                </span>
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Основные параметры расчёта</h3>
+            <table>
+                <tr>
+                    <td>Текущий год</td>
+                    <td>{{ report.wear.calculation.current_year }}</td>
+                </tr>
+                <tr>
+                    <td>Срок службы серии</td>
+                    <td>{{ report.wear.calculation.service_life }} лет</td>
+                </tr>
+                <tr>
+                    <td>Износ по возрасту</td>
+                    <td>{{ report.wear.calculation.age_wear }}%</td>
+                </tr>
+                <tr>
+                    <td>Сырая оценка износа</td>
+                    <td>{{ report.wear.calculation.raw_wear }}%</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <h3>Детализация коэффициентов</h3>
+
+    <table>
+        <tr>
+            <th>Компонент</th>
+            <th>Значение</th>
+        </tr>
+        <tr>
+            <td>Поправка по серии</td>
+            <td>{{ report.wear.calculation.series_coefficient }}</td>
+        </tr>
+        <tr>
+            <td>Поправка по этажности</td>
+            <td>{{ report.wear.calculation.storeys_coefficient }}</td>
+        </tr>
+        <tr>
+            <td>Поправка по плотности проживания</td>
+            <td>{{ report.wear.calculation.density_coefficient }}</td>
+        </tr>
+        <tr>
+            <td>Поправка по инженерным системам</td>
+            <td>{{ report.wear.calculation.engineering_coefficient }}</td>
+        </tr>
+        <tr>
+            <td>Снижение за счёт ремонтов</td>
+            <td>-{{ report.wear.calculation.repair_reduction }}</td>
+        </tr>
+        <tr>
+            <td>Снижение за счёт реконструкции</td>
+            <td>-{{ report.wear.calculation.reconstruction_reduction }}</td>
+        </tr>
+    </table>
+
+    <h2>4. Оценка риска КРТ</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Риск КРТ</h3>
+            <div class="metric">{{ report.krt_risk.risk_score }}</div>
+            <p>
+                <span class="badge badge-{{ report.krt_risk.risk_level }}">
+                    {{ report.krt_risk.risk_level_description }}
+                </span>
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Вывод по КРТ</h3>
+            <p>{{ report.krt_risk.conclusion }}</p>
+        </div>
+    </div>
+
+    <h3>Факторы риска КРТ</h3>
+
+    <table>
+        <tr>
+            <th>Фактор</th>
+            <th>Балл</th>
+            <th>Описание</th>
+        </tr>
+
+        {% for factor in report.krt_risk.factors %}
+        <tr>
+            <td>{{ factor.name }}</td>
+            <td>{{ factor.score }}</td>
+            <td>{{ factor.description }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>5. Рекомендации</h2>
+
+    <ul>
+        {% for recommendation in report.recommendations %}
+        <li>{{ recommendation }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>6. Предупреждения о качестве данных</h2>
+
+    {% if report.warnings %}
+        {% for warning in report.warnings %}
+        <div class="warning">
+            {{ warning }}
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>Критичных предупреждений по полноте данных не сформировано.</p>
+    {% endif %}
+
+    <div class="footer">
+        <p>
+            Расчёт выполнен автоматически. Результаты предназначены для предварительного скрининга объекта.
+            Для принятия юридически или финансово значимых решений требуется проверка официальных документов,
+            технической документации и градостроительных решений.
+        </p>
+    </div>
+</div>
+</body>
+</html>
